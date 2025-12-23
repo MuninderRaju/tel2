@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET Telugu Mock Test - Part 2</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #e3f2fd; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #0d47a1, #1976d2); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #bbdefb; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #90caf9; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #0d47a1; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item { margin-bottom: 10px; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+        .option-item label:hover { background: #e3f2fd; border-color: #0d47a1; }
+        #submit-btn { width: 100%; padding: 15px; background: #0d47a1; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #0d47a1; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .footer { background: #333; color: white; padding: 20px; text-align: center; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET Paper-1: తెలుగు (Telugu)</h1>
+        <p>Part 2: విభక్తులు - ఛందస్సు - అలంకారాలు | Grammar & Poetics</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #0d47a1; font-size: 1.2rem;">సమయం: 30:00</div>
+        <div id="q-counter">ప్రశ్నలు: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Results / ఫలితాలు</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2 style="color: #0d47a1;">తెలుగు క్విజ్ Part 2 పూర్తయింది!</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">మళ్ళీ రాయండి</button>
+    </div>
+
+    <div class="footer">
+        <p><strong>Prepared by: A Muninder Raju</strong></p>
+        <p>GHM CHINCHOLI B, District Nirmal</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        {
+            q: "'డు, ము, వు, లు' ఏ విభక్తికి చెందిన ప్రత్యయాలు? | Which Vibhakthi do 'Du, Mu, Vu, Lu' belong to?",
+            options: ["ద్వితీయా విభక్తి", "ప్రథమా విభక్తి", "తృతీయ విభక్తి", "చతుర్థీ విభక్తి"],
+            correct: 1
+        },
+        {
+            q: "'కొఱకున్, కై' ఏ విభక్తి ప్రత్యయాలు? | Which Vibhakthi suffixes are 'Korakun, Kai'?",
+            options: ["తృతీయ విభక్తి", "చతుర్థీ విభక్తి", "పంచమీ విభక్తి", "షష్ఠీ విభక్తి"],
+            correct: 1
+        },
+        {
+            q: "'రాముని యొక్క బాణము' - ఇందులో ఏ విభక్తి ఉంది? | Which Vibhakthi is present in 'Ramuni yokka banamu'?",
+            options: ["షష్ఠీ విభక్తి", "సప్తమీ విభక్తి", "ప్రథమా విభక్తి", "ద్వితీయా విభక్తి"],
+            correct: 0
+        },
+        {
+            q: "క్రింది వాటిలో 'ఉపమా అలంకారం'లో ఉండే ప్రధాన అంశం? | Key element in Upama Alankaram?",
+            options: ["పోలిక (Comparison)", "అతిశయోక్తి", "శ్లేష", "విరోధాభాస"],
+            correct: 0
+        },
+        {
+            q: "'అతడు తాటిచెట్టు అంత పొడవు ఉన్నాడు' - ఇది ఏ అలంకారం? | 'He is as tall as a palm tree' - Which figure of speech?",
+            options: ["ఉపమా అలంకారం", "ఉత్ప్రేక్ష అలంకారం", "అతిశయోక్తి అలంకారం", "రూపక అలంకారం"],
+            correct: 2
+        },
+        {
+            q: "పద్య పాదంలో ఒకే అక్షరం పదే పదే వస్తే దానిని ఏ అలంకారం అంటారు? | Repeated character in a line is called?",
+            options: ["లాటానుప్రాస", "వృత్త్యనుప్రాస", "ఛేకానుప్రాస", "అంత్యానుప్రాస"],
+            correct: 1
+        },
+        {
+            q: "గురు లఘువులను గుర్తించే శాస్త్రాన్ని ఏమంటారు? | Study of identifying Guru and Laghu is?",
+            options: ["వ్యాకరణం", "ఛందస్సు", "అలంకారం", "నిఘంటువు"],
+            correct: 1
+        },
+        {
+            q: "'దీర్ఘ అచ్చులు' అన్నీ ఏమవుతాయి? | All long vowels (Dirgha Achulu) are?",
+            options: ["లఘువులు", "గురువులు", "ఉభయాక్షరాలు", "ఏదీ కాదు"],
+            correct: 1
+        },
+        {
+            q: "మూడు లఘువులు (III) ఉంటే అది ఏ గణం? | Which Ganam has three Laghus (III)?",
+            options: ["మ గణం", "భ గణం", "న గణం", "స గణం"],
+            correct: 2
+        },
+        {
+            q: "మూడు గురువులు (UUU) ఉంటే అది ఏ గణం? | Which Ganam has three Gurus (UUU)?",
+            options: ["మ గణం", "న గణం", "య గణం", "త గణం"],
+            correct: 0
+        },
+        {
+            q: "'భ, జ, స, న, భ, భ, ర' ఏ వృత్త పద్య లక్షణం? | Which poem has 'Bha, Ja, Sa, Na, Bha, Bha, Ra' pattern?",
+            options: ["ఉత్పలమాల", "చంపకమాల", "శార్దూలం", "మత్తేభం"],
+            correct: 0
+        },
+        {
+            q: "'న, జ, భ, జ, జ, జ, ర' ఏ వృత్త పద్య లక్షణం? | Which poem has 'Na, Ja, Bha, Ja, Ja, Ja, Ra'?",
+            options: ["ఉత్పలమాల", "చంపకమాల", "శార్దూలం", "మత్తేభం"],
+            correct: 1
+        },
+        {
+            q: "'మ, స, జ, స, త, త, గ' ఏ వృత్త పద్య లక్షణం? | Pattern for 'Ma, Sa, Ja, Sa, Ta, Ta, Ga'?",
+            options: ["ఉత్పలమాల", "చంపకమాల", "శార్దూలం", "మత్తేభం"],
+            correct: 2
+        },
+        {
+            q: "'స, భ, ర, న, మ, య, వ' ఏ వృత్త పద్య లక్షణం? | Pattern for 'Sa, Bha, Ra, Na, Ma, Ya, Va'?",
+            options: ["మత్తేభం", "శార్దూలం", "చంపకమాల", "ఉత్పలమాల"],
+            correct: 0
+        },
+        {
+            q: "పద్య పాదంలోని మొదటి అక్షరాన్ని ఏమంటారు? | First letter of a poem line is called?",
+            options: ["ప్రాస", "యతి", "మకుటం", "గణం"],
+            correct: 1
+        },
+        {
+            q: "పద్య పాదంలోని రెండవ అక్షరాన్ని ఏమంటారు? | Second letter of a poem line is called?",
+            options: ["యతి", "ప్రాస", "పాదము", "గణం"],
+            correct: 1
+        },
+        {
+            q: "'కవిబ్రహ్మ' అని ఎవరి బిరుదు? | Who has the title 'Kavi Brahma'?",
+            options: ["నన్నయ", "తిక్కన", "ఎర్రన", "శ్రీనాథుడు"],
+            correct: 1
+        },
+        {
+            q: "ఆంధ్ర శబ్ద చింతామణిని రచించిన వారు? | Author of Andhra Shabda Chintamani?",
+            options: ["తిక్కన", "నన్నయ", "బాలకవి", "పరవస్తు చిన్నయసూరి"],
+            correct: 1
+        },
+        {
+            q: "'ఓ, ఓరీ, ఓసీ' ఏ విభక్తికి చెందినవి? | Which Vibhakthi are 'O, Ori, Osi'?",
+            options: ["ప్రథమా విభక్తి", "సంబోధనా ప్రథమా విభక్తి", "ద్వితీయా విభక్తి", "సప్తమీ విభక్తి"],
+            correct: 1
+        },
+        {
+            q: "'వల్లన్, కంటెన్, పట్టి' ఏ విభక్తి ప్రత్యయాలు? | Suffixes for which Vibhakthi?",
+            options: ["చతుర్థీ", "పంచమీ", "షష్ఠీ", "సప్తమీ"],
+            correct: 1
+        },
+        {
+            q: "'చేతన్, చేన్, తోడన్, తోన్' ఏ విభక్తి ప్రత్యయాలు? | Suffixes for which Vibhakthi?",
+            options: ["ప్రథమా", "ద్వితీయా", "తృతీయ", "చతుర్థీ"],
+            correct: 2
+        },
+        {
+            q: "'నిన్, నున్, లన్, కూర్చి, గురించి' ఏ విభక్తి? | suffixes for which Vibhakthi?",
+            options: ["ప్రథమా", "ద్వితీయా", "తృతీయ", "చతుర్థీ"],
+            correct: 1
+        },
+        {
+            q: "ఒక వస్తువును మరొక వస్తువుగా ఊహించి చెబితే అది ఏ అలంకారం? | Imagining one object as another is?",
+            options: ["ఉపమా", "ఉత్ప్రేక్ష", "రూపక", "అతిశయోక్తి"],
+            correct: 1
+        },
+        {
+            q: "ఉపమేయానికి, ఉపమానానికి భేదం లేదని చెబితే అది ఏ అలంకారం? | Saying no difference between objects is?",
+            options: ["రూపక అలంకారం", "ఉపమా అలంకారం", "ఉత్ప్రేక్ష అలంకారం", "శ్లేష"],
+            correct: 0
+        },
+        {
+            q: "'కవిసార్వభౌమ' ఎవరి బిరుదు? | Who is 'Kavi Sarvabhouma'?",
+            options: ["పోతన", "శ్రీనాథుడు", "పెద్దన", "తెనాలి రామకృష్ణ"],
+            correct: 1
+        },
+        {
+            q: "'సహజ పాండిత్యుడు' అని ఎవరిని అంటారు? | Who is 'Sahaja Pandithyudu'?",
+            options: ["నన్నయ", "పోతన", "వేమన", "ఎర్రన"],
+            correct: 1
+        },
+        {
+            q: "సంయుక్త అక్షరానికి ముందున్న అక్షరం ఏమవుతుంది? | Letter before a conjunct consonant is?",
+            options: ["లఘువు", "గురువు", "ప్లుతము", "ఏదీ కాదు"],
+            correct: 1
+        },
+        {
+            q: "హ్రస్వ అచ్చులు అన్నీ ఏమవుతాయి? | Short vowels are?",
+            options: ["లఘువులు", "గురువులు", "ద్విత్వములు", "సంయుక్తములు"],
+            correct: 0
+        },
+        {
+            q: "'ప్రశ్నోత్తర మాల' ఏ ప్రక్రియకు చెందినది? | Which genre is 'Prashnothara Mala'?",
+            options: ["శతకం", "కావ్యం", "వ్యాసం", "కథ"],
+            correct: 0
+        },
+        {
+            q: "'రాజశేఖర చరిత్రము' రచించిన వారు? | Author of Rajasekhara Charithramu?",
+            options: ["కందుకూరి వీరేశలింగం", "గిడుగు రామమూర్తి", "గురజాడ అప్పారావు", "చిలకమర్తి"],
+            correct: 0
+        }
+    ];
+
+    let timer;
+    let timeLeft = 1800;
+
+    function startTimer() {
+        timer = setInterval(() => {
+            timeLeft--;
+            let mins = Math.floor(timeLeft / 60);
+            let secs = timeLeft % 60;
+            document.getElementById('timer').innerText = `సమయం: ${mins}:${secs < 10 ? '0' : ''}${secs}`;
+            if (timeLeft <= 0) { clearInterval(timer); submitQuiz(); }
+        }, 1000);
+    }
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${index + 1}. ${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        clearInterval(timer);
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Q${index + 1}:</strong> ${q.q}</p>
+                <p>మీ సమాధానం: ${userAns === -1 ? 'గుర్తించలేదు' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">సరైన సమాధానం: ${q.options[q.correct]}</p>` : ''}
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/30)*100).toFixed(1)}%`;
+        document.getElementById('marks-summary').innerText = `మీరు 30 కి ${score} మార్కులు సాధించారు.`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+
+    window.onload = () => { renderQuestions(); startTimer(); };
+</script>
+</body>
+</html>
